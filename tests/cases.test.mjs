@@ -6,6 +6,7 @@ import {
   nearby,
   free,
   late,
+  finishedInTime,
   propose,
   slot,
   distance,
@@ -62,6 +63,25 @@ test('Restricted access halves the illustrative target and has scheduling priori
   for (let n = 0; n < 4; n++) s = act(s, ['tick']);
   assert.equal(late(s, s.cases[1]), true);
   assert.equal(late(s, s.cases[0]), false);
+});
+test('Dispatch uses the same exclusive target hour before and after verification', () => {
+  const state = initial();
+  const ticket = state.cases[3];
+  assert.equal(state.hour, deadline(ticket));
+  assert.equal(late(state, ticket), true);
+  assert.equal(finishedInTime(ticket), false);
+  const closed = play(state, ['suggest'], ['start', 4], ['finish', 4], ['check', 4]);
+  const reviewed = closed.cases.filter((c) => c.status === 4);
+  assert.equal(reviewed.length, 2);
+  assert.deepEqual(reviewed.filter(finishedInTime).map((c) => c.id), [1]);
+
+  const assigned = play(blank(), file(0, 0, 0, 1), ['suggest'], ['start', 1]);
+  const before = play(assigned, ['tick'], ['tick'], ['tick']);
+  const early = play(before, ['finish', 1], ['tick'], ['tick'], ['check', 1]);
+  assert.equal(early.cases[0].finished, deadline(early.cases[0]) - 1);
+  assert.equal(finishedInTime(early.cases[0]), true);
+  const lateFinish = play(before, ['tick'], ['tick'], ['finish', 1], ['check', 1]);
+  assert.equal(finishedInTime(lateFinish.cases[0]), false);
 });
 test('A qualified crew owns its slot, including after completing work', () => {
   const s = play(blank(), file(), file(1));

@@ -106,7 +106,10 @@ export function distance(a, b) {
 export const deadline = (ticket) =>
   ticket.created + topics[ticket.topic].hours / (1 + ticket.impact);
 export const open = (ticket) => ticket.status < 4;
-export const late = (s, ticket) => ticket.status < 3 && s.hour >= deadline(ticket);
+// The target hour is the first hour overdue. Review can happen later.
+const due = (ticket, hour) => hour >= deadline(ticket);
+export const late = (s, ticket) => ticket.status < 3 && due(ticket, s.hour);
+export const finishedInTime = (ticket) => ticket.finished !== null && !due(ticket, ticket.finished);
 export function nearby(s, point, topic, material) {
   return s.cases.filter(
     (ticket) =>

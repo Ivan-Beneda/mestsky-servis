@@ -2,7 +2,8 @@
   "name": "mestsky-servis",
   "version": "1.0.0",
   "private": true,
-  "author": "Ivan Beneda",
+  "homepage": "https://ivan-beneda.vezen.chatgpt.site/?p=mestsky-servis",
+  "repository": "github:Ivan-Beneda/mestsky-servis",
   "type": "module",
   "description": "A bilingual municipal service desk with geolocated demo requests, duplicate checks and work orders",
   "engines": {

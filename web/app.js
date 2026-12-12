@@ -15,6 +15,7 @@ import {
   deadline,
   open,
   late,
+  finishedInTime,
   nearby,
   free,
   firstSlot,
@@ -325,7 +326,7 @@ function deskSummary() {
   const tasks = queue(city),
     over = city.cases.filter((c) => late(city, c)).length;
   const reviewed = city.cases.filter((c) => c.status === 4);
-  const met = reviewed.filter((c) => c.finished <= deadline(c)).length;
+  const met = reviewed.filter(finishedInTime).length;
   const next = propose(city);
   return `<div class="metrics">${[
     [t('Na pridelenie', 'To assign'), tasks.length],
@@ -530,7 +531,7 @@ function info() {
  <p>${t('Mapa používa 123 verejných zberných miest a údaje o 490 nádobách. Snímka pochádza z 12. decembra 2026. Údaje z mesta sú skrátené, zoradené a preložené. Vek merania jednotlivých senzorov zdroj neuvádza.', 'The map uses 123 public points and 490 bins, retrieved on 12 December 2026. We shortened, grouped and translated the records. The feed does not date each sensor reading.')}</p>
  <p>${ref(cityUrl, 'Mesto Trnava')} · ${ref('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}<br>${ref('https://www.openstreetmap.org/copyright', '© OpenStreetMap contributors · ODbL')}</p>
  <p>${t('Pri obnovení načíta server celý verejný súbor. Výber ani vyhľadávanie neposiela. Výsledok si uchová najviac päť minút pred ďalším pokusom o obnovu. Nové hodnoty sa spárujú podľa názvu, polohy, druhu a objemu. Pomlčka znamená chýbajúce meranie.', 'On refresh the server fetches the complete public dataset. Your searches and selection stay local. Data is cached for five minutes and matched by label, position, type and volume. A dash means no matching reading.')}</p>
- <h3>${t('Čo je ukážka', 'Simulation')}</h3><p>${t('Podnety, posádky a termíny sú vymyslené. Vyššia naliehavosť skráti modelový termín na polovicu. Sledovanie je záložka v tejto ukážke. Prehliadač uchová náhodný kľúč, stav na serveri vyprší 24 hodín po zmene.', 'Cases, crews and targets are fictional. Restricted access halves the target time. Following is a local demo bookmark. Your browser stores a random key. The server state expires 24 hours after the last write.')}</p>
+ <h3>${t('Čo je ukážka', 'Simulation')}</h3><p>${t('Podnety, posádky a termíny sú vymyslené. Vyššia naliehavosť skráti modelový termín na polovicu. Za včasné sa počíta dokončenie práce pred cieľovou hodinou. Kontrolu možno potvrdiť aj neskôr. Sledovanie je záložka v tejto ukážke. Prehliadač uchová náhodný kľúč, stav na serveri vyprší 24 hodín po zmene.', 'Cases, crews and targets are fictional. Restricted access halves the target time. Work must finish before the target hour to count as on time. Review can happen later. Following is a local demo bookmark. Your browser stores a random key. The server state expires 24 hours after the last write.')}</p>
  <p>${ref(formUrl, t('Oficiálne informácie mesta o podnetoch', 'Official municipal information'))}</p>`);
 }
 

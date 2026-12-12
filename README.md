@@ -14,7 +14,7 @@ A bilingual public collection-point finder and a separate, simulated municipal s
 
 ## How it works
 
-[The reducer](rules.js) accepts finite command arrays and checks location, material, qualification, deadlines, slot ownership and the report lifecycle. A restricted-access case gets half the normal target. Suggestions try the most urgent unassigned case first and select the earliest feasible crew slot in the next 16 model work hours. An 8-hour day begins at 08:00. The demo spans 30 model workdays.
+[The reducer](rules.js) accepts finite command arrays and checks location, material, qualification, deadlines, slot ownership and the report lifecycle. A restricted-access case gets half the normal target. The target hour is the first hour overdue. Dispatch counts a verified case as on time if work finished before that hour, even if review happened later. Suggestions try the most urgent unassigned case first and select the earliest feasible crew slot in the next 16 model work hours. An 8-hour day begins at 08:00. The demo spans 30 model workdays.
 
 [The SQL service](service.js) stores a bounded snapshot under the SHA-256 digest of a random browser key. Writes use revision-checked SQL. Parallel attempts to register the same event cannot silently overwrite each other. A conflict returns the current revision. Node uses SQLite and the hosted version uses D1. The map continues to work independently of the case database.
 
