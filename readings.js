@@ -86,7 +86,7 @@ export function makeReadings(transport = fetch, now = Date.now) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: '{}',
-        redirect: 'error',
+        redirect: 'manual',
         signal: controller.signal,
       });
       const data = await loadJSON(response);

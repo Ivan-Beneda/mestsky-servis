@@ -38,6 +38,7 @@ test('The feed shares requests, sends an empty body object and dates stale resul
     async (url, init) => {
       calls++;
       assert.equal(init.body, '{}');
+      assert.equal(init.redirect, 'manual');
       assert.deepEqual(Object.keys(init.headers), ['Content-Type']);
       assert.equal(new URL(url).hostname, 'opendata.trnava.sk');
       if (calls > 1) throw Error('offline');
