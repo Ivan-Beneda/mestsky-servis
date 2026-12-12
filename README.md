@@ -37,6 +37,12 @@ Open [Slovak](http://127.0.0.1:4182/) or [English](http://127.0.0.1:4182/?lang=e
 - [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The [separate map layer](web/map.svg) contains projected, simplified geometry with selected road labels and is available under ODbL 1.0. Data timestamp 11 December 2026 at 21:21:20 UTC. [Query](tools/trnava.overpassql) run on 12 December via [Overpass](https://ovp.dresel.systems/api/interpreter). No third-party tiles.
 - The two input feeds are mutable. The original snapshots are excluded from this repository. For matching local copies, run `python tools/points.py local/points.geojson` and `python tools/basemap.py local/ways.json` with Python 3.11+. Both scripts guard their input using SHA-256. A refreshed static map or site list requires review of geometry, dates, stable point references and tests. The optional reading refresh does not change station order.
 
+## Design and type
+
+The palette and typography refer to the [City of Trnava design manual, pp. 14–19](https://www.trnava.sk/content/files/podstr/Dizajn_Manual_TT_2025.pdf#page=14), consulted on 12 December 2026. The interface uses royal blue and gold with original illustrations and navigation. This is an independent portfolio study with no municipal endorsement or official city mark.
+
+Self-hosted [Work Sans](https://fontsource.org/fonts/work-sans) ([SIL OFL](web/Work-Sans-OFL.txt)) in Latin and Latin Extended WOFF2 subsets from Fontsource 5.3.1.
+
 ## Scope
 
 Independent demonstration, with no connection to municipal intake or crew dispatch. See [the city's official information](https://www.trnava.sk/zivotne-situacie/806/vybavovanie-staznosti-a-podnetov) for actual procedures. No GPS, participant details, uploaded photos, free text in submissions or outgoing reports. Searches stay in the browser. The two workspaces are views of one simulation, without real staff authentication. Following is an in-app bookmark. Snapshots expire 24 hours after the last write and their storage slots can then be reused.

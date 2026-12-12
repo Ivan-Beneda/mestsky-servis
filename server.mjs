@@ -6,6 +6,9 @@ import { endpoint } from './service.js';
 import { readings } from './readings.js';
 
 const files = {
+  'work-sans-latin-wght-normal.woff2': 'font/woff2',
+  'work-sans-latin-ext-wght-normal.woff2': 'font/woff2',
+  'Work-Sans-OFL.txt': 'text/plain;charset=utf-8',
   'map.svg': 'image/svg+xml',
   'points.js': 'text/javascript',
   'index.html': 'text/html;charset=utf-8',

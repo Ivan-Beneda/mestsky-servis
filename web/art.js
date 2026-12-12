@@ -29,8 +29,9 @@ export const icon = (k) =>
   '<svg width="19" height="19" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="' +
   paths[k] +
   '"/></svg>';
+// An original line drawing of the Town Tower doubled as a location pin.
 export const brand =
-  '<svg viewBox="0 0 48 48" width="43" height="43" aria-hidden="true"><path fill="#154be1" d="M3 3h17v18H3zM28 3h17v18H28zM3 28h17v17H3z"/><path fill="#ff744b" d="M36.5 46c-5.8-7-9-10-9-15a9 9 0 1 1 18 0c0 5-3 8-9 15z"/><circle cx="36.5" cy="31" r="3.3" fill="white"/></svg>';
+  '<svg viewBox="0 0 44 54" width="44" height="54" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round"><path d="M22 51V32M9 33V17H7v-4h5l4-7 4 7h5v4h-2v5M16 6V2M9 17h14M4 39h13M3 44h16M9 33H5v6M13 33v6M12 30h9"/><circle cx="16" cy="23.5" r="3.3"/></g><path fill="#c6a171" fill-rule="evenodd" d="M31 51c-4-4-11-11-11-17a11 11 0 1 1 22 0c0 6-7 13-11 17zm0-12a5 5 0 1 0 0-10 5 5 0 1 0 0 10Z"/></svg>';
 export const projected = points.map(([, lat, lon]) => [
   ((lon - 17.549) / 0.076) * 1000,
   ((48.397 - lat) / 0.047) * 930,
