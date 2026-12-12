@@ -172,7 +172,7 @@ function results(ids) {
         distance(point, a) - distance(point, b) || idTitle(a).localeCompare(idTitle(b), 'sk')
     );
   return `<div class="resultHead"><b>${search ? t('Výsledky', 'Search results') : t('Ďalšie miesta v okolí', 'Nearby points')}</b>
- ${btn('exportPoints', icon('file') + ' CSV', 'quiet', !ids.length, 'aria-label="' + t('Exportovať miesta', 'Export points') + '"')}</div>
+ ${btn('exportPoints', icon('file') + ' CSV', 'quiet', !ids.length, 'aria-label="' + t('CSV · Exportovať zberné miesta', 'CSV · Export collection points') + '"')}</div>
  <div class="resultList" tabindex="0" aria-label="${t('Výber miesta', 'Point list')}">${
    list
      .filter((i) => i !== point || search)
